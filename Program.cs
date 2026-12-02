@@ -29,121 +29,140 @@ d)- Code reusability ,Easier maintenance and you can read the code easily.
 
 #endregion
 
-//Part 02 : Practical
-#region Assignment-oop01
+
+
+#region Assignment-oop02-Practical
 using oop_session02;
+
 void separator()
 {
-    Console.WriteLine("#############################");
+    Console.WriteLine(new string('=', 55));
 }
 
 
-//DeliveryAddress address01 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
-//DeliveryAddress address02 = address01;
-//address02.City = "Alex";
+// 1. Create a DeliveryCenter
+DeliveryCenter center = new DeliveryCenter();
 
-//Console.WriteLine($"Original Address: {address01.GetFullAddress()}");
-//Console.WriteLine($"Copied Address: {address02.GetFullAddress()}");
-//separator();
+// 2. Read the center name from the user
+Console.Write("Enter Delivery Center Name: ");
+center.CenterName = Console.ReadLine() ?? "Unknown";
+Console.WriteLine();
 
+// 3. Create one StandardShipment
+Console.WriteLine("Enter Standard Shipment Data");
+Console.Write("Tracking Code: ");
+string code1 = Console.ReadLine() ?? "";
+Console.Write("Description: ");
+string desc1 = Console.ReadLine() ?? "";
+Console.Write("Weight: ");
+decimal weight1 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("Delivery Fee: ");
+decimal fee1 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("City: ");
+string city1 = Console.ReadLine() ?? "";
+Console.Write("Street: ");
+string street1 = Console.ReadLine() ?? "";
+Console.Write("Building Number: ");
+int building1 = int.Parse(Console.ReadLine() ?? "0");
+DeliveryAddress addr1 = new DeliveryAddress(city1, street1, building1);
+StandardShipment std1 = new StandardShipment(code1, desc1, weight1, fee1, addr1);
 
-DeliveryCenter center02 = new DeliveryCenter();
-for (int i = 1; i <= 3; i++)
-{
-    Console.WriteLine($"Enter Shipment {i} Data");
+// 4. Create one ExpressShipment
+Console.WriteLine("Enter Express Shipment Data");
+Console.Write("Tracking Code: ");
+string code2 = Console.ReadLine() ?? "";
+Console.Write("Description: ");
+string desc2 = Console.ReadLine() ?? "";
+Console.Write("Weight: ");
+decimal weight2 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("Delivery Fee: ");
+decimal fee2 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("City: ");
+string city2 = Console.ReadLine() ?? "";
+Console.Write("Street: ");
+string street2 = Console.ReadLine() ?? "";
+Console.Write("Building Number: ");
+int building2 = int.Parse(Console.ReadLine() ?? "0");
+Console.Write("Extra Fee: ");
+decimal extraFee = decimal.Parse(Console.ReadLine() ?? "0");
+DeliveryAddress addr2 = new DeliveryAddress(city2, street2, building2);
+ExpressShipment exp1 = new ExpressShipment(code2, desc2, weight2, fee2, addr2, extraFee);
 
-    Console.Write("Tracking Code: ");
-    string trackingCode = Console.ReadLine() ?? "";
+// 5. Create one InternationalShipment
+Console.WriteLine("Enter International Shipment Data");
+Console.Write("Tracking Code: ");
+string code3 = Console.ReadLine() ?? "";
+Console.Write("Description: ");
+string desc3 = Console.ReadLine() ?? "";
+Console.Write("Weight: ");
+decimal weight3 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("Delivery Fee: ");
+decimal fee3 = decimal.Parse(Console.ReadLine() ?? "0");
+Console.Write("City: ");
+string city3 = Console.ReadLine() ?? "";
+Console.Write("Street: ");
+string street3 = Console.ReadLine() ?? "";
+Console.Write("Building Number: ");
+int building3 = int.Parse(Console.ReadLine() ?? "0");
+Console.Write("Destination Country: ");
+string destCountry = Console.ReadLine() ?? "";
+Console.Write("Customs Fee: ");
+decimal customsFee = decimal.Parse(Console.ReadLine() ?? "0");
+DeliveryAddress addr3 = new DeliveryAddress(city3, street3, building3);
+InternationalShipment intl1 = new InternationalShipment(code3, desc3, weight3, fee3, addr3, destCountry, customsFee);
 
-    Console.Write("Description: ");
-    string description = Console.ReadLine() ?? "";
+Console.WriteLine();
 
-    Console.Write("Weight: ");
-    decimal weight = decimal.Parse(Console.ReadLine() ?? "0");
+// 7. Add the shipments to the delivery center
+center.AddShipment(std1);
+center.AddShipment(exp1);
+center.AddShipment(intl1);
+Console.WriteLine("Shipment Added Successfully.");
+Console.WriteLine("Shipment Added Successfully.");
+Console.WriteLine("Shipment Added Successfully.");
+Console.WriteLine();
 
-    Console.Write("Delivery Fee: ");
-    decimal fee = decimal.Parse(Console.ReadLine() ?? "0");
-
-    Console.Write("City: ");
-    string city = Console.ReadLine() ?? "";
-
-    Console.Write("Street: ");
-    string street = Console.ReadLine() ?? "";
-
-    Console.Write("Building Number: ");
-    int building = int.Parse(Console.ReadLine() ?? "0");
-
-    DeliveryAddress destination = new DeliveryAddress(city, street, building);
-    Shipment newShipment = new Shipment(trackingCode, description, weight, fee, destination);
-
-    if (center02.AddShipment(newShipment))
-        Console.WriteLine("Shipment added successfully.");
-    else
-        Console.WriteLine("Delivery center is full.");
-    separator();
-
-}
+// 8. Print all shipments
 separator();
-    separator();
-//Console.WriteLine("--- All Shipments ---");
-//for (int i = 0; i < 3; i++)
-//{
-//    center02[i]?.PrintShipment();
-//    separator();
-    //}
+Console.WriteLine($"Delivery Center : {center.CenterName}");
+separator();
 
-    //Console.Write("Enter a tracking code to search: ");
-    //string searchCode = Console.ReadLine() ?? "";
+Console.WriteLine("Standard Shipment\n");
+std1.PrintShipment();
+Console.WriteLine(new string('-', 55));
 
-    //Shipment? foundShipment = center02[searchCode];
+Console.WriteLine("\nExpress Shipment\n");
+exp1.PrintShipment();
+Console.WriteLine(new string('-', 55));
 
-    //if (foundShipment != null)
-    //    Console.WriteLine($"Shipment found: {foundShipment.TrackingCode} - {foundShipment.Description}");
-    //else
-    //    Console.WriteLine("Shipment not found.");
+Console.WriteLine("\nInternational Shipment\n");
+intl1.PrintShipment();
+Console.WriteLine();
 
+// 9. Search for a shipment using the existing tracking code indexer
+Console.Write("Enter a tracking code to search: ");
+string searchCode = Console.ReadLine() ?? "";
+Shipment? found = center[searchCode];
+if (found != null)
+    Console.WriteLine($"Shipment found: {found.TrackingCode} - {found.Description}");
+else
+    Console.WriteLine("Shipment not found.");
+Console.WriteLine();
 
+// 10. Remove one shipment using its tracking code
+Console.Write("Enter Tracking Code to Remove: ");
+string removeCode = Console.ReadLine() ?? "";
+if (center.RemoveShipment(removeCode))
+    Console.WriteLine("Shipment Removed Successfully.");
+else
+    Console.WriteLine("Shipment not found.");
+Console.WriteLine();
 
-    //Console.Write("Enter a tracking code to Remove the shipment: ");
-    //string RemoveCode = Console.ReadLine() ?? "";
-
-    //Shipment? RemoveShipment = center02[searchCode];
-
-    //if (foundShipment == null)
-    //    Console.WriteLine("Shipment not found.");
-    //else
-    //    Console.WriteLine($"Shipment removed Successfully");
-
-
-#endregion
-    #region Assignment-oop02
-    DeliveryAddress addr = new DeliveryAddress("Alex", "Soyouf", 16);
-StandardShipment s1 = new StandardShipment("SH-201", "Books", 2, 30, addr);
-s1.PrintShipment();   
-
-
-DeliveryAddress addr1 = new DeliveryAddress("Alexandria", "Louran", 20);
-StandardShipment std1 = new StandardShipment("SH-401", "Clothes", 2, 40, addr1);
-
-
-DeliveryAddress addr2 = new DeliveryAddress("Giza", "6th of october", 120);
-ExpressShipment exp1 = new ExpressShipment("SH-402", "Electronics", 5, 50, addr2, 15);
-
-
-DeliveryAddress addr3 = new DeliveryAddress("Cairo", "NewCairo", 37);
-InternationalShipment intl1 = new InternationalShipment("SH-403", "Machinery", 20, 100, addr3, "Germany", 30);
-
-Shipment[] allShipments = { std1, exp1, intl1 };
-
-Console.WriteLine("--- Demonstrating Inheritance ---");
-foreach (Shipment s in allShipments)
-{
-    s.PrintShipment();                          // inherited method, works for all
-    Console.WriteLine($"Type: {s.GetType().Name}");  
-    separator();
-}
-
-center02.PrintAllShipments();
+// 11. Print the remaining shipments
+separator();
+Console.WriteLine("Remaining Shipments");
+separator();
+center.PrintAllShipments();
 
 #endregion
 
